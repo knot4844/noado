@@ -3,27 +3,27 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 // Fetch all posts and sort by date descending
-const allPosts = await getCollection('posts');
+const allPosts = await getCollection('posts', ({ data }) => !data.hidden);
 const sortedPosts = allPosts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
 
 // Get unique categories for reference
 const categories = [...new Set(allPosts.map(post => post.data.category))];
 ---
 
-<BaseLayout title="홈 | 실시간 지원금 & 재테크 꿀팁 정보">
+<BaseLayout title="홈">
   <!-- Hero Section -->
   <section class="hero-section">
     <div class="hero-content">
-      <span class="badge">실시간 정책 정보 포털</span>
-      <h1>정부 지원금 & 숨겨진 돈<br><span class="highlight">한눈에 찾고 신청하세요</span></h1>
-      <p>전국의 다양한 청년 지원금, 근로장려금, 주거 혜택부터 생활 재테크 꿀팁까지 실시간으로 업데이트하여 신속하게 알려드립니다.</p>
+      <span class="badge">부모님 세대의 집·돈·안전·기록</span>
+      <h1>공식 자료로 확인한<br><span class="highlight">부모님 세대의 생활 정보</span></h1>
+      <p>복지 제도, 사기 예방, 세금과 집 문제, 그리고 기록으로 남은 이야기를 다룹니다. 글마다 근거가 된 법령·보도자료·원문을 밝혀 둡니다.</p>
     </div>
   </section>
 
   <!-- Content Grid Section -->
   <section class="posts-section">
     <div class="section-header">
-      <h2>최신 정보 및 혜택 가이드</h2>
+      <h2>최근 글</h2>
       <div class="category-filters">
         <button class="filter-btn active" data-category="all">전체</button>
         {categories.map(cat => (

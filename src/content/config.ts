@@ -11,6 +11,8 @@ const postsCollection = defineCollection({
     image: z.string().optional(),
     keywords: z.array(z.string()).optional(),
     hideCalculator: z.boolean().optional(),
+    // 비공개: 페이지는 남기되 noindex + 목록·사이트맵·RSS·관련 글에서 뺀다 (2026-12-01 형 결정)
+    hidden: z.boolean().optional(),
   }),
 });
 

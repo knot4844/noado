@@ -14,6 +14,7 @@ interface Props {
     keywords?: string[];
     updated?: string;
     hideCalculator?: boolean;
+    hidden?: boolean;
   };
   headings?: {
     depth: number;
@@ -138,6 +139,7 @@ const faqSchema = faqs.length > 0 ? {
   description={frontmatter.description} 
   image={frontmatter.image}
   articleDate={frontmatter.date}
+  noindex={frontmatter.hidden === true}
 >
   <!-- Inject Article Schema -->
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />

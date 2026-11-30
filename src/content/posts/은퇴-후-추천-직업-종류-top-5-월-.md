@@ -1,13 +1,15 @@
 ---
-title: "2026년 은퇴 후 추천 직업 종류 TOP 5: 월 200만 원 노후 소득 보장 일자리 총정리"
+title: "은퇴 후 일자리 5가지: 유형별 자격 요건과 급여 기준 비교 (2026년)"
 description: "은퇴 후 제2의 인생을 준비하는 분들을 위한 추천 직업 종류, 자격 요건, 급여 기준을 상세히 안내합니다. 정부 지원 일자리부터 전문직까지 완벽 정리!"
 date: "2026-07-11"
 category: "일자리·취업"
 keywords: [은퇴 후 추천 직업 종류, 노후 준비 일자리, 신중년 경력형 일자리, 노인 일자리 신청방법]
 heroImage: "/images/posts/은퇴-후-추천-직업-종류-top-5-월-.png"
+hidden: true
+updated: "2026-12-01"
 ---
 
-![은퇴 후 추천 직업 종류 TOP 5: 월 200만 원 노후 소득 보장 일자리 총정리 안내 인포그래픽](/images/posts/은퇴-후-추천-직업-종류-top-5-월-.png)
+![은퇴 후 일자리 5가지: 유형별 자격 요건과 급여 기준 비교 (2026년) 안내 인포그래픽](/images/posts/은퇴-후-추천-직업-종류-top-5-월-.png)
 
 <div class="post-video-section">
   <div class="video-preview-header">
@@ -164,7 +166,7 @@ $$\text{소득인정액} = \text{소득평가액} + \text{재산의 소득환산
   <ul>
     <li><a href="/posts/시니어클럽-일자리-종류-총정리-2026년">시니어클럽 일자리 종류 총정리: 2026년 최신 자격요건, 월급, 모의 계산기 및 신청 방법까지 완벽 가이드</a></li>
     <li><a href="/posts/2026년-노인-일자리-급여-및-근무시간">2026년 노인 일자리 급여 및 근무시간 총정리: 나에게 맞는 일자리 찾기부터 신청 방법까지</a></li>
-    <li><a href="/posts/2026년-노인-일자리-모집시기-조회-및">2026년 노인 일자리 모집시기 조회 및 신청 방법 총정리: 자격 요건부터 고득점 합격 비결까지</a></li>
+    <li><a href="/posts/2026년-노인-일자리-모집시기-조회-및">2026년 노인 일자리 모집시기 조회와 신청 방법: 자격 요건·선발 배점·제출 서류</a></li>
   </ul>
 </div>
 <div class="post-disclaimer" style="background-color: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 12px; padding: 1.25rem; margin-top: 2rem; font-size: 0.85rem; color: var(--text-secondary);">

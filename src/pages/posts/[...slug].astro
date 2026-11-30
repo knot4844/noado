@@ -15,7 +15,7 @@ const { Content, headings } = await entry.render();
 
 // Find related posts by same category, excluding current post
 const relatedPosts = allPosts
-  .filter(p => p.slug !== entry.slug && p.data.category === entry.data.category)
+  .filter(p => !p.data.hidden && p.slug !== entry.slug && p.data.category === entry.data.category)
   .sort(() => Math.random() - 0.5) // shuffle
   .slice(0, 4); // max 4 related posts
 

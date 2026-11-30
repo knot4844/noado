@@ -6,7 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 // 기존에는 홈의 `/?category=...` 쿼리스트링 필터뿐이라 크롤러에게는
 // 링크만 있고 도착지가 없는 상태였다.
 export async function getStaticPaths() {
-  const allPosts = await getCollection('posts');
+  const allPosts = await getCollection('posts', ({ data }) => !data.hidden);
   const categories = [...new Set(allPosts.map((p) => p.data.category))];
 
   return categories.map((category) => ({
@@ -22,7 +22,7 @@ export async function getStaticPaths() {
 
 const { category, posts } = Astro.props;
 
-const allPosts = await getCollection('posts');
+const allPosts = await getCollection('posts', ({ data }) => !data.hidden);
 const categories = [...new Set(allPosts.map((p) => p.data.category))].sort();
 
 const description = `${category} 관련 정보 ${posts.length}건을 모아 정리했습니다. 자격 요건, 신청 방법, 지원 금액을 항목별로 확인하실 수 있습니다.`;
