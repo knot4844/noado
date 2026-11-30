@@ -42,7 +42,7 @@ const googleVerification = import.meta.env.PUBLIC_GOOGLE_VERIFICATION || "";
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     
     <!-- SEO Meta Tags -->
-    <title>{title} | 노아도 알짜정책 포털</title>
+    <title>{title} | 노아도 정보광장</title>
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).toString()} />
