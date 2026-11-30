@@ -271,7 +271,7 @@ log "OK 푸시 완료 (오늘 $((COUNT + PUSHED))/3편, 이번 ${PUSHED}편) →
 [ -z "$SLUG" ] && { log "WARN 슬러그를 못 찾아 라이브 검증 생략"; clear_alert; exit 0; }
 
 ENC=$(/usr/bin/python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$SLUG")
-URL="https://noado.kr/posts/$ENC/"
+URL="https://blog.noado.kr/posts/$ENC/"
 
 for i in $(seq 1 20); do          # Vercel 빌드 대기 (최대 약 5분)
   CODE=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "$URL")

@@ -56,7 +56,7 @@ const videoPath = `/videos/${slug}.mp4`;
 const hasVideo = fs.existsSync(path.join(process.cwd(), 'public', 'videos', `${slug}.mp4`));
 
 // Build the current page URL for sharing
-const pageUrl = `https://noado.kr/posts/${currentSlug}`;
+const pageUrl = `https://blog.noado.kr/posts/${currentSlug}`;
 const encodedUrl = encodeURIComponent(pageUrl);
 const encodedTitle = encodeURIComponent(frontmatter.title);
 
@@ -66,7 +66,7 @@ const articleSchema = {
   "@type": "BlogPosting",
   "headline": frontmatter.title,
   "description": frontmatter.description,
-  "image": frontmatter.image || "https://noado.kr/logo.png",
+  "image": frontmatter.image || "https://blog.noado.kr/logo.png",
   "datePublished": frontmatter.date,
   "dateModified": reviewedDate,
   "url": pageUrl,
@@ -78,15 +78,15 @@ const articleSchema = {
     "@type": "Person",
     "name": "헌신",
     "description": "아버지의 치매·췌장암 간병을 직접 겪은 보호자. 요양보호사 자격 보유(현장 실무 경력 없음).",
-    "url": "https://noado.kr/about"
+    "url": "https://blog.noado.kr/about"
   },
   "publisher": {
     "@type": "Organization",
     "name": "노아도 정보광장",
-    "url": "https://noado.kr",
+    "url": "https://blog.noado.kr",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://noado.kr/logo.png"
+      "url": "https://blog.noado.kr/logo.png"
     }
   },
   "keywords": frontmatter.keywords?.join(', ') || frontmatter.category
@@ -101,13 +101,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "홈",
-      "item": "https://noado.kr"
+      "item": "https://blog.noado.kr"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": frontmatter.category,
-      "item": `https://noado.kr/category/${encodeURIComponent(frontmatter.category)}`
+      "item": `https://blog.noado.kr/category/${encodeURIComponent(frontmatter.category)}`
     },
     {
       "@type": "ListItem",

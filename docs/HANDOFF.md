@@ -1,3 +1,17 @@
+## 2026-10-13 — 로고 클릭 노아도 홈 연결 완료
+
+BaseLayout.astro 공통 로고를 https://www.noado.kr/로 변경. 131페이지 빌드·링크 확인, 운영 홈/소개 HTML 확인. 운영 dpl_93d2sRCvEk4CyV63SL1S2mcsgFe7 READY.
+증빙: /Users/dyl/antigravity/noado/output/tmp/logo-home-20261013/
+
+## 2026-09-14 도메인 이전 완료 — 형 직접 승인
+
+- 최종 승인 구성: noado.kr / www.noado.kr = 프로젝트 메인, app.noado.kr = 임대관리 앱, blog.noado.kr = 블로그.
+- blog.noado.kr은 기존 Vercel autoadsense-blog 프로젝트에 연결했습니다. 기존 글은 보존했고 131페이지 운영 배포를 완료했습니다.
+- canonical·사이트맵·RSS·robots·구조화 데이터 기준 주소를 blog.noado.kr로 변경했습니다. publish-next.sh 및 generate-newsletter.mjs의 글 링크도 로컬에서 변경했습니다. 크론·발행량은 변경하지 않았습니다.
+- 기존 /posts/ 글 주소는 noado 앱의 미들웨어를 거쳐 새 블로그의 같은 경로로 308 이동합니다. 실제 글의 최종 200 응답 확인 완료.
+- 현재 변경은 커밋·원격 푸시되지 않았습니다. 다음 Git 자동 배포 전에 도메인 변경을 커밋에 반드시 포함해야 합니다. 광고 승인·품질 재심사는 별도 미완료입니다.
+- 계약 작업 상세: ../noado/docs/2026-09-14-전자계약-반영내역.md (antigravity 기준 noado/docs).
+
 ## ~~🔬 오씨 전파 — 실패 경로 점검 요청 (2026-08-22)~~ → **2026-09-02 완료·종결**
 
 **결론: 3건 전부 처리했고, 요청 밖에서 구멍 하나를 더 찾아 같이 막았다.**

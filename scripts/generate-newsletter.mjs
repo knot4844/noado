@@ -42,7 +42,7 @@ function buildNewsletterHtml(featuredPosts) {
   let itemsHtml = "";
 
   featuredPosts.forEach(post => {
-    const postUrl = `https://noado.kr/posts/${post.slug}`;
+    const postUrl = `https://blog.noado.kr/posts/${post.slug}`;
     itemsHtml += `
       <!-- 기사 카드 시작 -->
       <div class="post-card" style="background-color: #ffffff; border: 1px solid #eae5de; border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">
