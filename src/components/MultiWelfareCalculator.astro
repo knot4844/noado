@@ -1,17 +1,22 @@
 ---
 // Multi-Welfare Calculator for Korean Seniors (2026 Criteria)
+// 2026-12-01 블씨: 기준값을 1차 출처와 대조해 고쳤다. 대조표 = docs/calculator-audit_20261201.md
+//  - 기초연금: 보건복지부고시 제2026-156호(2026.7.30. 시행) + 보건복지부 기초연금 누리집 소득인정액 산정방식
+//  - 기초생활: 보건복지부 2026년 기준 중위소득(복지로 게시 2025-08-08)
+//  - 임플란트·틀니: 국민건강보험공단 「치과임플란트 급여 관련 Q&A」「노인틀니 급여 관련 Q&A」
+//  - 국민연금 탭은 산식이 출처 없는 임의식이라 제거했다.
+//  - ⚠️ 2026년 값이다. 2027-01-01 전에 2027년 고시값으로 바꿔야 한다(고시 제14조 재검토기한 2026-12-31).
 ---
 <div class="welfare-calculator card">
   <div class="calc-header">
-    <span class="calc-badge">모의 시뮬레이터</span>
+    <span class="calc-badge">2026년 기준 계산</span>
     <h2>노아도 시니어 종합 복지 계산기</h2>
-    <p class="calc-desc">가구유형, 재산, 연령을 입력하여 기초연금, 국민연금, 기초생활수급, 의료 감면 자격을 10초 만에 시뮬레이션해 보세요.</p>
+    <p class="calc-desc">가구 유형과 소득·재산을 넣으면 2026년 고시 기준으로 기초연금·기초생활수급 소득 기준과 비교해 봅니다. 실제 판정은 주민센터 조사로 정해집니다.</p>
   </div>
 
   <!-- Tabs Navigation -->
   <div class="calc-tabs" role="tablist">
     <button class="tab-btn active" role="tab" aria-selected="true" data-target="tab-pension">👵 기초연금</button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-target="tab-national">👴 국민연금</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-target="tab-livelihood">🏠 기초생활수급</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-target="tab-medical">🩺 의료비 감면</button>
   </div>
@@ -46,7 +51,7 @@
 
           <div class="slider-group">
             <div class="slider-info">
-              <span>💼 월 근로소득</span>
+              <span>💼 월 근로소득 (한 사람)</span>
               <span class="val-text"><strong id="txt-p-work">100</strong> 만원</span>
             </div>
             <input type="range" id="slide-p-work" min="0" max="1000" step="10" value="100" class="calc-slider" />
@@ -87,8 +92,8 @@
 
         <div class="result-section">
           <div class="result-card">
-            <h4>시뮬레이션 판정 결과</h4>
-            <div class="result-badge pass" id="badge-pension">수급 가능 유력</div>
+            <h4>2026년 기준 비교 결과</h4>
+            <div class="result-badge pass" id="badge-pension">선정기준액 이하</div>
             <div class="result-metrics">
               <div class="metric-row">
                 <span>나의 소득인정액:</span>
@@ -96,62 +101,10 @@
               </div>
               <div class="metric-row">
                 <span>2026년 선정기준액:</span>
-                <span class="metric-val" id="val-p-limit">2,190,000 원</span>
+                <span class="metric-val" id="val-p-limit">2,470,000 원</span>
               </div>
             </div>
-            <p class="result-explain" id="explain-pension">입력하신 재산 대비 소득인정액이 선정 기준액보다 낮아 수급 자격을 충족할 가능성이 매우 높습니다. 만 65세 도래 1개월 전 미리 신청해 보세요!</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. 국민연금 탭 -->
-    <div id="tab-national" class="tab-panel" role="tabpanel">
-      <div class="panel-header">
-        <h3>국민연금(노령연금) 예상 수령액</h3>
-        <p>본인의 납부 기간과 월 평균 납입 소득액에 의거한 모의 수령 산식입니다.</p>
-      </div>
-
-      <div class="calc-grid">
-        <div class="control-section">
-          <div class="slider-group">
-            <div class="slider-info">
-              <span>📅 총 납부 기간 (개월수)</span>
-              <span class="val-text"><strong id="txt-n-months">120</strong> 개월 (10년)</span>
-            </div>
-            <input type="range" id="slide-n-months" min="120" max="480" step="12" value="120" class="calc-slider" />
-            <span class="slider-hint">최소 120개월 이상 납부해야 평생 연금으로 수령 가능합니다.</span>
-          </div>
-
-          <div class="slider-group">
-            <div class="slider-info">
-              <span>💵 납부 기간 평균 소득 (월)</span>
-              <span class="val-text"><strong id="txt-n-income">250</strong> 만원</span>
-            </div>
-            <input type="range" id="slide-n-income" min="100" max="600" step="10" value="250" class="calc-slider" />
-            <span class="slider-hint">월 소득에 비례하여 부과된 보험료(9%)의 근거 소득입니다.</span>
-          </div>
-        </div>
-
-        <div class="result-section">
-          <div class="result-card">
-            <h4>예상 수령액 (2026년 기준)</h4>
-            <div class="result-value-box">
-              <span class="val-unit">매월 약</span>
-              <span class="big-value" id="val-n-expected">364,000</span>
-              <span class="val-unit">원</span>
-            </div>
-            <div class="result-metrics">
-              <div class="metric-row">
-                <span>기본 연금액 비율:</span>
-                <span class="metric-val" id="val-n-rate">14.5%</span>
-              </div>
-              <div class="metric-row">
-                <span>가입 등급:</span>
-                <span class="metric-val">10년 가입 최소 충족</span>
-              </div>
-            </div>
-            <p class="result-explain">실제 물가상승률 및 전체 가입자 평균소득(A값) 보정에 따라 국민연금공단 조회 결과와 다소 차이가 있을 수 있습니다. 공단 지사에서 정확한 상세 시뮬레이션을 제공합니다.</p>
+            <p class="result-explain" id="explain-pension">계산한 소득인정액이 2026년 선정기준액 이하입니다. 실제 수급 여부는 신청 후 주민센터 조사로 정해집니다.</p>
           </div>
         </div>
       </div>
@@ -161,7 +114,7 @@
     <div id="tab-livelihood" class="tab-panel" role="tabpanel">
       <div class="panel-header">
         <h3>기초생활수급 자격 모의 자격 점검</h3>
-        <p>2026년 가구원 수 기준 기준중위소득 비율과 비교하여 수급 급여 자격을 예측합니다.</p>
+        <p>2026년 기준 중위소득(보건복지부)과 급여별 선정기준 비율을 비교합니다.</p>
       </div>
 
       <div class="calc-grid">
@@ -192,18 +145,18 @@
             <div class="eligibility-list">
               <div class="eligibility-item status-ok" id="l-item-living">
                 <span>생계급여 (중위 32% 이하):</span>
-                <strong id="l-val-living">수급 가능 유력</strong>
+                <strong id="l-val-living">기준 이하</strong>
               </div>
               <div class="eligibility-item status-ok" id="l-item-medical">
                 <span>의료급여 (중위 40% 이하):</span>
-                <strong id="l-val-medical">수급 가능 유력</strong>
+                <strong id="l-val-medical">기준 이하</strong>
               </div>
               <div class="eligibility-item status-ok" id="l-item-housing">
                 <span>주거급여 (중위 48% 이하):</span>
-                <strong id="l-val-housing">수급 가능 유력</strong>
+                <strong id="l-val-housing">기준 이하</strong>
               </div>
             </div>
-            <p class="result-explain">기초생활수급자는 부양의무자 기준(의료급여 제외 완화) 및 재산의 소득 환산식 기준이 별도로 엄격히 작동하므로, 복지로 모의 계산 후 읍면동 행정복지센터를 내방하십시오.</p>
+            <p class="result-explain">이 계산은 가구 소득인정액만 기준 중위소득 비율과 비교합니다. 부양의무자 기준과 재산 환산은 따로 적용되므로, 실제 수급 여부는 읍면동 행정복지센터 신청·조사로 정해집니다.</p>
           </div>
         </div>
       </div>
@@ -230,9 +183,9 @@
             <label class="input-label">🩺 수급자격 및 건강보험 자격 구분</label>
             <div class="segment-control vertical">
               <button class="segment-btn active" data-value="normal" data-group="m-welfare">일반 건강보험 가입자</button>
-              <button class="segment-btn" data-value="medical-1" data-group="m-welfare">의료급여 1종 수급자</button>
-              <button class="segment-btn" data-value="medical-2" data-group="m-welfare">의료급여 2종 / 차상위 희귀난치</button>
-              <button class="segment-btn" data-value="chasing-manseong" data-group="m-welfare">차상위 만성질환자</button>
+              <button class="segment-btn" data-value="cha-rare" data-group="m-welfare">차상위 희귀난치성질환자</button>
+              <button class="segment-btn" data-value="cha-chronic" data-group="m-welfare">차상위 만성질환자</button>
+              <button class="segment-btn" data-value="medical-aid" data-group="m-welfare">의료급여 수급자</button>
             </div>
           </div>
         </div>
@@ -241,21 +194,21 @@
           <div class="result-card">
             <h4>어르신 본인부담금 혜택 결과</h4>
             <div class="benefit-item">
-              <strong>🦷 치과 임플란트 (평생 2개 지원)</strong>
+              <strong>🦷 치과 임플란트 (만 65세 이상, 평생 2개)</strong>
               <div class="benefit-metric-box">
                 <span>본인부담금 비율:</span>
                 <span class="benefit-value" id="val-m-implant">30%</span>
               </div>
-              <p class="benefit-desc" id="desc-m-implant">일반 건강보험 어르신 기준 원래 약 120만원 선의 임플란트 1개당 비용을 약 36만원 선만 부담하시면 됩니다.</p>
+              <p class="benefit-desc" id="desc-m-implant">건강보험 가입자·피부양자는 요양급여비용 총액의 30%를 부담합니다. 본인부담상한제는 적용되지 않습니다.</p>
             </div>
 
             <div class="benefit-item mt-4">
-              <strong>🦷 치과 틀니 (7년마다 재제작 지원)</strong>
+              <strong>🦷 틀니 (만 65세 이상, 원칙적으로 7년 후 재적용)</strong>
               <div class="benefit-metric-box">
                 <span>본인부담금 비율:</span>
                 <span class="benefit-value" id="val-m-denture">30%</span>
               </div>
-              <p class="benefit-desc" id="desc-m-denture">완전틀니, 부분틀니 모두 7년 주기로 지원 혜택이 적용되어 본인부담금만 내시면 정합 시술이 가능합니다.</p>
+              <p class="benefit-desc" id="desc-m-denture">건강보험 가입자·피부양자는 요양급여비용 총액의 30%를 부담합니다(본인부담상한제 적용).</p>
             </div>
           </div>
         </div>
@@ -733,12 +686,6 @@
     const explainPension = document.getElementById('explain-pension');
 
     // Elements - National
-    const nMonths = document.getElementById('slide-n-months');
-    const nIncome = document.getElementById('slide-n-income');
-    const txtNMonths = document.getElementById('txt-n-months');
-    const txtNIncome = document.getElementById('txt-n-income');
-    const valNExpected = document.getElementById('val-n-expected');
-    const valNRate = document.getElementById('val-n-rate');
 
     // Elements - Livelihood
     const lIncome = document.getElementById('slide-l-income');
@@ -775,30 +722,31 @@
         const household = document.querySelector('.segment-btn.active[data-group="p-household"]')?.getAttribute('data-value') || 'single';
         const region = document.querySelector('.segment-btn.active[data-group="p-region"]')?.getAttribute('data-value') || 'large';
 
-        // 2026 Criteria
-        const limit = (household === 'single') ? 2190000 : 3504000;
+        // 선정기준액: 보건복지부고시 제2026-156호 제2조 (배우자 없는 노인가구 2,470,000원 / 배우자 있는 노인가구 3,952,000원)
+        const limit = (household === 'single') ? 2470000 : 3952000;
         valPLimit.textContent = limit.toLocaleString() + " 원";
 
-        // 거주지별 기본 공제
+        // 기본재산액: 보건복지부고시 제2026-156호 제8조 (대도시 13,500만 · 중소도시 8,500만 · 농어촌 7,250만 원)
         let regionDeduction = 135000000; // 대도시
         if (region === 'medium') regionDeduction = 85000000;
-        else if (region === 'small') regionDeduction = 72000000;
+        else if (region === 'small') regionDeduction = 72500000;
 
-        // 근로소득 기본공제 115만원 차감 후 30% 추가 차감
-        let netWorkIncome = (workVal * 10000) - 1150000;
+        // 근로소득: 보건복지부고시 제2026-156호 제6조 ① 기본공제 월 116만원, 추가공제 30% (0보다 작으면 0)
+        //   ② 부부는 각자 따로 공제 → 이 계산기는 한 사람의 근로소득만 받는다(화면 안내)
+        let netWorkIncome = (workVal * 10000) - 1160000;
         if (netWorkIncome < 0) netWorkIncome = 0;
         netWorkIncome = netWorkIncome * 0.7;
 
         // 기타소득 (월)
         const netOtherIncome = otherVal * 10000;
 
-        // 일반재산
-        let netProperty = (propVal * 10000) - regionDeduction;
-        if (netProperty < 0) netProperty = 0;
+        // 재산의 소득환산액: 보건복지부 기초연금 누리집 산식
+        //   [{(일반재산 - 기본재산액) + (금융재산 - 2,000만원) - 부채} × 0.04 ÷ 12] + 고급자동차·회원권(이 계산기는 입력 없음)
+        //   누리집 산식은 한 괄호 안에서 더하고 빼므로 항별로 0 처리하지 않고 괄호 전체만 0 아래로 내려가지 않게 한다.
+        const netProperty = (propVal * 10000) - regionDeduction;
 
-        // 금융재산 기본공제 2,000만원
-        let netFinance = (finVal * 10000) - 20000000;
-        if (netFinance < 0) netFinance = 0;
+        // 금융재산 공제 2,000만원: 보건복지부고시 제2026-156호 제9조
+        const netFinance = (finVal * 10000) - 20000000;
 
         // 부채 차감
         const totalDebt = debtVal * 10000;
@@ -807,7 +755,7 @@
         let netWealth = (netProperty + netFinance) - totalDebt;
         if (netWealth < 0) netWealth = 0;
 
-        // 재산 소득 환산액 (연 4% 이율 / 12개월)
+        // 재산의 소득환산율 연 4%: 보건복지부 기초연금 누리집 (기초연금법 시행규칙 제4조)
         const wealthToIncome = (netWealth * 0.04) / 12;
 
         // 최종 소득인정액
@@ -815,31 +763,14 @@
         valPTotal.textContent = totalIncomeRecognition.toLocaleString() + " 원";
 
         if (totalIncomeRecognition <= limit) {
-          badgePension.textContent = "수급 가능 유력";
+          badgePension.textContent = "선정기준액 이하";
           badgePension.className = "result-badge pass";
-          explainPension.textContent = "가구 소득인정액이 2026년 기준 선정기준액보다 낮아 기초연금을 받으실 수 있을 것으로 보입니다. 만 65세 생일 1달 전에 거주지 주민센터에 꼭 방문해 보세요.";
+          explainPension.textContent = "계산한 소득인정액이 2026년 선정기준액 이하입니다. 실제 수급 여부는 신청 후 주민센터 조사로 정해집니다.";
         } else {
-          badgePension.textContent = "수급 자격 초과";
+          badgePension.textContent = "선정기준액 초과";
           badgePension.className = "result-badge fail";
-          explainPension.textContent = "가구 소득인정액이 선정기준액을 일부 초과하여 기초연금 자격에서 제외될 수 있습니다. 금융재산 정리나 공적 채무 증빙 서류를 지참해 상세한 현장 모의 테스트를 받아보시길 권장합니다.";
+          explainPension.textContent = "계산한 소득인정액이 2026년 선정기준액을 넘습니다. 이 계산에 넣지 않은 공제(이자소득 월 4만 원 등)나 부채가 있으면 달라질 수 있으니 주민센터에 문의하십시오.";
         }
-      }
-
-      // --- (2) National Pension logic ---
-      if (nMonths && nIncome) {
-        const months = parseInt(nMonths.value);
-        const avgIncome = parseInt(nIncome.value);
-
-        txtNMonths.textContent = `${months} 개월 (${Math.floor(months / 12)}년)`;
-        txtNIncome.textContent = avgIncome.toLocaleString();
-
-        // 2026년식 간단 노령연금 모의 계산법 (가입 개월수에 비례한 계산)
-        // 10년(120개월) 가입 시 평균소득의 약 10~15% 수령 기준
-        const rate = 10 + ((months - 120) / 12) * 1.0; // 매년 약 1.0% 누적
-        const expected = Math.round((avgIncome * 10000) * (rate / 100));
-
-        valNExpected.textContent = expected.toLocaleString();
-        valNRate.textContent = rate.toFixed(1) + "%";
       }
 
       // --- (3) Livelihood logic ---
@@ -849,11 +780,12 @@
 
         txtLIncome.textContent = incomeVal.toLocaleString();
 
-        // 2026년 예상 기준중위소득 (1인: 242만원, 2인: 395만원, 3인: 504만원, 4인: 610만원)
-        let medianIncome = 2420000;
-        if (members === 2) medianIncome = 3950000;
-        else if (members === 3) medianIncome = 5040000;
-        else if (members === 4) medianIncome = 6100000;
+        // 2026년 기준 중위소득: 보건복지부 (복지로 게시 2025-08-08) 1인 2,564,238 · 2인 4,199,292 · 3인 5,359,036 · 4인 6,494,738원
+        // 급여별 선정기준: 생계 32% · 의료 40% · 주거 48% (같은 출처)
+        let medianIncome = 2564238;
+        if (members === 2) medianIncome = 4199292;
+        else if (members === 3) medianIncome = 5359036;
+        else if (members === 4) medianIncome = 6494738;
 
         const liveLimit = medianIncome * 0.32;
         const medLimit = medianIncome * 0.40;
@@ -863,7 +795,7 @@
 
         // 생계
         if (myRecognition <= liveLimit) {
-          lValLiving.textContent = "수급 가능 유력";
+          lValLiving.textContent = "기준 이하";
           lItemLiving.className = "eligibility-item status-ok";
         } else {
           lValLiving.textContent = "소득 기준 초과";
@@ -872,7 +804,7 @@
 
         // 의료
         if (myRecognition <= medLimit) {
-          lValMedical.textContent = "수급 가능 유력";
+          lValMedical.textContent = "기준 이하";
           lItemMedical.className = "eligibility-item status-ok";
         } else {
           lValMedical.textContent = "소득 기준 초과";
@@ -881,7 +813,7 @@
 
         // 주거
         if (myRecognition <= houseLimit) {
-          lValHousing.textContent = "수급 가능 유력";
+          lValHousing.textContent = "기준 이하";
           lItemHousing.className = "eligibility-item status-ok";
         } else {
           lValHousing.textContent = "소득 기준 초과";
@@ -894,29 +826,32 @@
         const age = document.querySelector('.segment-btn.active[data-group="m-age"]')?.getAttribute('data-value') || 'over65';
         const welfare = document.querySelector('.segment-btn.active[data-group="m-welfare"]')?.getAttribute('data-value') || 'normal';
 
+        // 출처: 국민건강보험공단 「치과임플란트 급여 관련 Q&A」「노인틀니 급여 관련 Q&A」
+        //   임플란트·틀니 모두 만 65세 이상, 요양급여비용총액의 30% (임플란트는 본인부담상한제 미적용, 틀니는 적용)
+        //   틀니: 차상위 희귀난치성질환자 5%, 차상위 만성질환자 15%
+        //   차상위 임플란트·의료급여 임플란트/틀니 비율은 1차 출처로 확인하지 못해 숫자를 보여 주지 않는다.
+        const UNVERIFIED = "확인 필요";
+        const ASK = "이 자격의 비율은 아직 공식 자료로 확인하지 못했습니다. 국민건강보험공단(1577-1000) 또는 시·군·구 의료급여 담당에 확인하십시오.";
         if (age === 'under65') {
-          valMImplant.textContent = "혜택 대상 아님";
-          valMDenture.textContent = "혜택 대상 아님";
-          descMImplant.textContent = "만 65세 생일 이후에 임플란트 건강보험 지원을 받으실 수 있습니다.";
-          descMDenture.textContent = "만 65세 생일 이후에 7년 주기로 틀니 보험 혜택이 주어집니다.";
+          valMImplant.textContent = "대상 아님";
+          valMDenture.textContent = "대상 아님";
+          descMImplant.textContent = "임플란트 건강보험은 만 65세 이상이 대상입니다.";
+          descMDenture.textContent = "틀니 건강보험은 만 65세 이상이 대상입니다.";
+        } else if (welfare === 'normal') {
+          valMImplant.textContent = "30%";
+          valMDenture.textContent = "30%";
+          descMImplant.textContent = "건강보험 가입자·피부양자는 요양급여비용 총액의 30%를 부담합니다. 본인부담상한제는 적용되지 않습니다.";
+          descMDenture.textContent = "건강보험 가입자·피부양자는 요양급여비용 총액의 30%를 부담합니다(본인부담상한제 적용).";
+        } else if (welfare === 'cha-rare' || welfare === 'cha-chronic') {
+          valMImplant.textContent = UNVERIFIED;
+          descMImplant.textContent = ASK;
+          valMDenture.textContent = (welfare === 'cha-rare') ? "5%" : "15%";
+          descMDenture.textContent = (welfare === 'cha-rare') ? "차상위 희귀난치성질환자는 틀니 본인부담률 5%입니다." : "차상위 만성질환자는 틀니 본인부담률 15%입니다.";
         } else {
-          // over 65
-          if (welfare === 'normal') {
-            valMImplant.textContent = "30%";
-            valMDenture.textContent = "30%";
-            descMImplant.textContent = "일반 건강보험 대상자는 원래 비용 중 30%만 자부담합니다 (1개당 약 36만원 선).";
-            descMDenture.textContent = "틀니 시술 시에도 본인부담 비율은 30%로 감면이 일괄 적용됩니다.";
-          } else if (welfare === 'medical-1') {
-            valMImplant.textContent = "10%";
-            valMDenture.textContent = "5%";
-            descMImplant.textContent = "의료급여 1종 어르신은 10%의 초저부담율로 평생 2개까지 임플란트 식립이 가능합니다.";
-            descMDenture.textContent = "틀니 본인부담율은 5%로 감면되어 의료 재정이 대폭 부담을 분담합니다.";
-          } else if (welfare === 'medical-2' || welfare === 'chasing-manseong') {
-            valMImplant.textContent = "20%";
-            valMDenture.textContent = "15%";
-            descMImplant.textContent = "의료급여 2종 및 희귀난치, 만성질환 차상위 가구 어르신은 본인부담금 20%가 적용됩니다.";
-            descMDenture.textContent = "틀니의 본인부담 비율은 15%가 적용되어 매우 경제적입니다.";
-          }
+          valMImplant.textContent = UNVERIFIED;
+          valMDenture.textContent = UNVERIFIED;
+          descMImplant.textContent = ASK;
+          descMDenture.textContent = ASK;
         }
       }
     }

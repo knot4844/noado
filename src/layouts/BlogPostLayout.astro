@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import BaseLayout from './BaseLayout.astro';
 import MultiWelfareCalculator from '../components/MultiWelfareCalculator.astro';
-const CALCULATOR_ENABLED = false; // 2026-12-01 기준값 불일치로 정지 (아래 주석 참고)
+const CALCULATOR_ENABLED = true; // 2026-12-01 기준값을 1차 출처로 고쳐 다시 켬 (docs/calculator-audit_20261201.md)
 
 interface Props {
   frontmatter: {
