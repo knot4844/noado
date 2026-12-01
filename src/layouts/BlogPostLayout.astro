@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import BaseLayout from './BaseLayout.astro';
 import MultiWelfareCalculator from '../components/MultiWelfareCalculator.astro';
+const CALCULATOR_ENABLED = false; // 2026-12-01 기준값 불일치로 정지 (아래 주석 참고)
 
 interface Props {
   frontmatter: {
@@ -224,7 +225,11 @@ const faqSchema = faqs.length > 0 ? {
 
     {
       /* 임종·사별처럼 민감한 글에는 복지 계산기를 붙이지 않는다.
-         frontmatter 에 hideCalculator: true 를 두면 제외된다. */
+         frontmatter 에 hideCalculator: true 를 두면 제외된다.
+         2026-12-01 형 지시("가짜 빼고 사실만"): 계산기 기준값이 1차 출처와 다르다
+         (기초연금 선정기준액 단독 219만·부부 350.4만 원 → 고시는 247만·395.2만 원,
+         근로소득 공제 115만 → 116만 원). 전 항목 대조 전까지 끈다. 되살리려면 false 를 true 로. */
+      CALCULATOR_ENABLED &&
       !frontmatter.hideCalculator &&
       (frontmatter.category === '기초·국민연금' || 
        frontmatter.category === '건강·의료' || 
