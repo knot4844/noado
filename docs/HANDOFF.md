@@ -527,3 +527,9 @@ cron→launchd 전환 중 `crontab -l` 받아 통째로 재작성했다. 인스�
   `~/antigravity/noado-blog` 로 이전해 iCloud 동기화 범위를 벗어났다.
   (이전 전 실제로 `.git/refs/remotes/origin/main 2` 충돌 중복본이 생겨
   `git fetch` 가 통째로 깨졌던 이력이 있다. 그것이 이전 사유였다.)
+
+## 2026-12-02 10:32 KST 오씨 — 형 수동 푸시 완료 (origin/main = c94ea88)
+- 15커밋 일괄 반영(0f851d7 이후 정리분 + 56편 삭제 + 제암리 글). 형 결정 blog-jeamri-post '게시'.
+- 확인 10:32: 제암리 글 200·noindex 없음·영상 embed M5JScTD8avg·사진 5장 200, /category/역사·기록/ 200, 사이트맵 200, 삭제 글 404.
+- git 자격 증명: 형 터미널에서 ~/bin/gh auth setup-git (gh 가 PATH 밖 ~/bin/gh).
+- 남은 일: 카테고리 페이지 설명 문구가 모든 카테고리 공통(src/pages/category/[category].astro 27행) — 역사·기록과 안 맞음. 옛날이야기 라인 정지 중이라 영상 설명란 역링크는 보류.
