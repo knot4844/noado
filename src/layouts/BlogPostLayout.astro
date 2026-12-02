@@ -169,10 +169,15 @@ const faqSchema = faqs.length > 0 ? {
     <!-- Title -->
     <h1 class="post-title">{frontmatter.title}</h1>
 
-    <!-- Featured Image -->
-    <div class="post-featured-image">
-      <img src={frontmatter.image || "/default-og.png"} alt={frontmatter.title} class="featured-img" loading="eager" />
-    </div>
+    <!-- Featured Image: 글에 image 가 있을 때만 보인다.
+         2026-12-03 형 지시("글 상단에 이미지나 형식이 너무 ai스러워"): image 가 없으면
+         모든 글 맨 위에 같은 AI 일러스트(/default-og.png)를 깔던 대체 그림을 뺐다.
+         공유 미리보기(og:image) 기본값은 BaseLayout 에 그대로 있다. -->
+    {frontmatter.image && (
+      <div class="post-featured-image">
+        <img src={frontmatter.image} alt={frontmatter.title} class="featured-img" loading="eager" />
+      </div>
+    )}
 
     <!-- AdSense Top Banner (승인 후 활성화) -->
     {adsEnabled && (
